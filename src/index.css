@@ -1,0 +1,190 @@
+/* おはなしアトリエ - グローバルスタイル */
+
+:root {
+  /* カラーパレット - 温かく優しい色合い */
+  --color-primary: #FF8C94;
+  --color-primary-light: #FFB3B8;
+  --color-secondary: #FFB7B2;
+  --color-accent: #FFDAC1;
+  --color-accent-alt: #B5EAD7;
+  --color-background: #FFF5EE;
+  --color-card: #FFFFFF;
+  --color-text: #5C4B51;
+  --color-text-light: #8B7B7F;
+  
+  /* お絵かきパレットカラー */
+  --pen-red: #FF6B6B;
+  --pen-orange: #FFA94D;
+  --pen-yellow: #FFE066;
+  --pen-green: #69DB7C;
+  --pen-blue: #74C0FC;
+  --pen-purple: #DA77F2;
+  --pen-pink: #F783AC;
+  --pen-brown: #A0522D;
+  --pen-black: #495057;
+  --pen-white: #FFFFFF;
+  
+  /* タイポグラフィ */
+  --font-family: 'M PLUS Rounded 1c', sans-serif;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 24px;
+  --font-size-2xl: 32px;
+  --font-size-3xl: 40px;
+  
+  /* スペーシング */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  
+  /* 角丸 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+  
+  /* シャドウ */
+  --shadow-sm: 0 2px 8px rgba(92, 75, 81, 0.1);
+  --shadow-md: 0 4px 16px rgba(92, 75, 81, 0.15);
+  --shadow-lg: 0 8px 32px rgba(92, 75, 81, 0.2);
+  
+  /* アニメーション */
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+  --transition-slow: 500ms ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+/* ユーティリティ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* ボタン基本スタイル */
+button {
+  font-family: var(--font-family);
+  border: none;
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* アニメーション */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes wobble {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-3deg);
+  }
+  75% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.animate-bounce-in {
+  animation: bounceIn 0.6s ease forwards;
+}
+
+.animate-wobble {
+  animation: wobble 0.5s ease;
+}
+
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
